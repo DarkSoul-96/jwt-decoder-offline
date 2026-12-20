@@ -59,6 +59,19 @@ python3 jwt_decoder.py --json --file examples/demo-token.txt
 python3 jwt_decoder.py --at 1893459600 --file examples/demo-token.txt
 ```
 
+### Example tokens | توكنات للتجربة
+
+Safe, fake tokens in `examples/` — try each warning yourself:
+
+```bash
+python3 jwt_decoder.py --file examples/demo-token.txt       # healthy, not expired (exit 0)
+python3 jwt_decoder.py --file examples/expired-token.txt    # EXPIRED + HS256 warning (exit 1)
+python3 jwt_decoder.py --file examples/alg-none-token.txt   # alg=none, UNSIGNED warning
+python3 jwt_decoder.py --file examples/malformed-token.txt  # not a JWT structure (exit 2)
+```
+
+توكنات وهمية آمنة في `examples/` جرّب بيها كل تحذير بنفسك: سليم، منتهي، غير موقّع، ومشوّه البنية.
+
 What it checks for you:
 
 - **Expiry** — expired / not-yet-valid / no `exp` at all, with human-readable times (UTC) and time remaining.
